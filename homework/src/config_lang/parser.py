@@ -81,7 +81,7 @@ def parse(source: str) -> list[Declaration]:
     except UnexpectedInput as error:
         raise _syntax_error(error) from error
     try:
-        return _AstBuilder().transform(tree)
+        return AstBuilder().transform(tree)
     except VisitError as error:
         original = error.orig_exc
         if isinstance(original, ConfigSyntaxError):
@@ -125,7 +125,7 @@ def _expected_tokens(expected: set[str] | None) -> str:
     return ", ".join(labels)
 
 
-class _AstBuilder(Transformer):
+class AstBuilder(Transformer):
     """Преобразует дерево разбора Lark в узлы из модуля :mod:`.ast`."""
 
     def start(self, items: list[Any]) -> list[Declaration]:

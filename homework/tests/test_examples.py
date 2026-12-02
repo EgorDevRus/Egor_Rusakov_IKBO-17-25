@@ -2,8 +2,6 @@
 
 import unittest
 
-import tests.support  # noqa: F401
-
 from config_lang import translate
 from tests.support import ROOT
 

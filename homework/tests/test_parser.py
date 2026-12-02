@@ -2,8 +2,6 @@
 
 import unittest
 
-import tests.support  # noqa: F401
-
 from config_lang import translate
 from config_lang.ast import Array, Expression, Number, String
 from config_lang.errors import ConfigSyntaxError
