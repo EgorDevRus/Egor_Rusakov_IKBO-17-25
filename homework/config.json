@@ -1,0 +1,19 @@
+{
+  "serviceName": "billing-api",
+  "listenPort": 8080.0,
+  "requestTimeout": 2.5,
+  "retryCount": 3.0,
+  "totalTimeout": 5.5,
+  "allowedHosts": [
+    "api.example.com",
+    "localhost"
+  ],
+  "routes": [
+    "/health",
+    "/v1/invoices",
+    [
+      "/v1/invoices/new",
+      "/v1/invoices/export"
+    ]
+  ]
+}

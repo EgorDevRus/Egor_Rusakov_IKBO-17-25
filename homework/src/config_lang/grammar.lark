@@ -1,0 +1,51 @@
+// Грамматика учебного конфигурационного языка (вариант 24).
+//
+// Программа состоит из объявлений констант. Значением может быть
+// число, строка, массив или постфиксное константное выражение.
+
+start: declaration*
+
+declaration: SET NAME ASSIGN value SEMICOLON
+
+?value: number
+      | string
+      | array
+      | expression
+
+number: NUMBER
+string: STRING
+
+array: ARRAY_OPEN ARRAY_CLOSE
+     | ARRAY_OPEN value (COMMA value)* ARRAY_CLOSE
+
+expression: LBRACE expr_token* RBRACE
+
+expr_token: NUMBER
+          | NAME
+          | PLUS
+          | MINUS
+          | MOD
+          | MOD LPAREN RPAREN
+
+SET.2: "set"
+MOD.2: "mod"
+NAME: /[a-zA-Z]+/
+NUMBER: /[0-9]*\.[0-9]+/
+STRING: /'[^'\n\r]*'/
+COMMENT: /--\[\[[\s\S]*?\]\]/
+
+ASSIGN: "="
+SEMICOLON: ";"
+COMMA: ","
+ARRAY_OPEN: "<<"
+ARRAY_CLOSE: ">>"
+LBRACE: "{"
+RBRACE: "}"
+LPAREN: "("
+RPAREN: ")"
+PLUS: "+"
+MINUS: "-"
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
